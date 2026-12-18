@@ -1,5 +1,8 @@
 # Sprout Track for Home Assistant (HACS integration)
 
+Listed in the HACS default catalog: search *Sprout Track* in HACS (the
+Marketplace in Home Assistant 2026.11 and newer).
+
 **Platform:** Home Assistant
 **Author:** [Boisti13](https://github.com/Boisti13)
 **Repository:** https://github.com/Boisti13/ha-sprout-track (MIT)
@@ -19,12 +22,16 @@ becomes a device with:
   medicines with a minimum time between doses, when the next dose is
   allowed.
 - **Binary sensors:** sleeping, feed overdue, diaper overdue (using the
-  warning times set in Sprout Track), breastfeeding, pumping.
+  warning times set in Sprout Track), breastfeeding (with minutes per
+  side), pumping, and per medicine whether the next dose is allowed.
+- **Fed today:** millilitres from the day's bottle feeds.
 - **Buttons:** log a wet, dirty or wet-and-dirty diaper, start a nap or
-  night sleep, end sleep. Easy to put on a Zigbee button or a dashboard.
-- **Actions:** `sprout_track.log_diaper`, `start_sleep`, `end_sleep`,
-  `log_sleep`, `log_medicine`, `log_supplement` and `log_activity` for
-  automations and scripts.
+  night sleep, end sleep, start / switch / end a breastfeeding timer,
+  undo the last entry. Easy to put on a Zigbee button or a dashboard.
+- **Actions:** `sprout_track.log_diaper`, `log_feed`, `breastfeeding`,
+  `start_sleep`, `end_sleep`, `log_sleep`, `log_medicine`,
+  `log_supplement`, `log_bath`, `log_measurement`, `log_activity`,
+  `undo_last` and `delete_activity` for automations and scripts.
 
 Babies and medicines added in Sprout Track appear by themselves. English
 and German.
@@ -35,16 +42,15 @@ and German.
   Integrations*) and an API key with the scopes **read** and **write**
   (read alone gives the sensors without buttons and actions)
 - Home Assistant 2025.8 or newer
-- [HACS](https://hacs.xyz) (or copy the folder by hand)
+- [HACS](https://hacs.xyz) / the Marketplace (or copy the folder by hand)
 
 ## Setup
 
 1. In Sprout Track: *Settings → Admin → Integrations*, create an API key
    (read + write) and copy it. It is shown only once.
-2. In HACS: *⋮ → Custom repositories*, add
-   `https://github.com/Boisti13/ha-sprout-track` as type *Integration*.
-3. Search *Sprout Track* in HACS, download it, restart Home Assistant.
-4. *Settings → Devices & services → Add integration → Sprout Track*:
+2. Search *Sprout Track* in HACS (or the Marketplace), download it,
+   restart Home Assistant.
+3. *Settings → Devices & services → Add integration → Sprout Track*:
    enter the server address (for example `http://192.168.1.50:3000`)
    and the key.
 
